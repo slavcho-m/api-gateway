@@ -1,0 +1,21 @@
+spring:
+  application:
+    name: api-gateway
+
+gateway:
+  services:
+    auth:
+      uri: ${AUTH_SERVICE_URI:http://localhost:8081}
+      prefix: /api/v1/auth
+    dashboard:
+      uri: ${DASHBOARD_SERVICE_URI:http://localhost:8082}
+      prefix: /api/v1/dashboard
+    agriculture:
+      uri: ${AGRICULTURE_SERVICE_URI:http://localhost:8083}
+      prefix: /api/v1/agriculture
+    forestry:
+      uri: ${FORESTRY_SERVICE_URI:http://localhost:8084}
+      prefix: /api/v1/forestry
+    weather:
+      uri: ${WEATHER_SERVICE_URI:http://localhost:8085}
+      prefix: /api/v1/weather
