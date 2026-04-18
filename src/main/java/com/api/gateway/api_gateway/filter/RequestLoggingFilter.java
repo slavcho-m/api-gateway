@@ -26,6 +26,10 @@ public class RequestLoggingFilter implements WebFilter, Ordered {
         String method = exchange.getRequest().getMethod().name();
         String path = exchange.getRequest().getPath().value();
 
+        if (path.startsWith("/actuator")) {
+            return chain.filter(exchange);
+        }
+
         return chain.filter(exchange).doFinally(signalType -> {
             Route route = exchange.getAttribute(ServerWebExchangeUtils.GATEWAY_ROUTE_ATTR);
             String service = route != null ? route.getId() : "unknown";
