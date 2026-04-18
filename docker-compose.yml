@@ -1,0 +1,11 @@
+services:
+  api-gateway:
+    build: .
+    ports:
+      - "8080:8080"
+    environment:
+      - AUTH_SERVICE_URI=http://auth-service:8081
+      - DASHBOARD_SERVICE_URI=http://dashboard-service:8082
+      - AGRICULTURE_SERVICE_URI=http://agriculture-service:8083
+      - FORESTRY_SERVICE_URI=http://forestry-service:8084
+      - WEATHER_SERVICE_URI=http://weather-service:8085
